@@ -1,0 +1,16 @@
+# Local environment and build outputs
+.venv/
+build/
+dist/
+snagcopy.ico
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Signing material and local secrets (never commit)
+*.pfx
+*.p12
+*.cer
+*.key
+.env

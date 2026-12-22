@@ -1,0 +1,17 @@
+# SnagCopy runtime dependencies (Windows 10 1809+ / Windows 11, 64-bit, Python 3.13+)
+pillow>=11.0
+mss>=10.0
+pystray>=0.19.5
+pytesseract>=0.3.13
+
+# Windows built-in OCR and packaged startup tasks via the modular WinRT
+# projection (Python 3.13+). The old monolithic 'winsdk' package is not used.
+winrt-runtime>=3.0
+winrt-Windows.ApplicationModel>=3.0
+winrt-Windows.Foundation>=3.0
+winrt-Windows.Foundation.Collections>=3.0
+winrt-Windows.Globalization>=3.0
+winrt-Windows.Graphics.Imaging>=3.0
+winrt-Windows.Media.Ocr>=3.0
+winrt-Windows.Security.Cryptography>=3.0
+winrt-Windows.Storage.Streams>=3.0
