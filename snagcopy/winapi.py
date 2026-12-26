@@ -373,6 +373,18 @@ def message_box(text: str, title: str = "SnagCopy", flags: int = MB_OK | MB_ICON
 _packaged: Optional[bool] = None
 
 
+def _is_snagcopy_family_name(name: str) -> bool:
+    """True for both sideloaded and Microsoft Store SnagCopy package families.
+
+    Sideload build: Identity Name="SnagCopy" -> "SnagCopy_<publisher hash>".
+    Store build: Partner Center identity names look like
+    "<publisher id><publisher>.SnagCopy", giving
+    "<publisher id><publisher>.SnagCopy_<publisher hash>".
+    """
+    family = (name or "").lower()
+    return family.startswith("snagcopy_") or ".snagcopy_" in family
+
+
 def is_packaged() -> bool:
     """True when running inside the SnagCopy MSIX package.
 
@@ -391,7 +403,7 @@ def is_packaged() -> bool:
         length = wintypes.UINT(256)
         buffer = ctypes.create_unicode_buffer(256)
         result = fn(ctypes.byref(length), buffer)
-        _packaged = result == 0 and buffer.value.startswith(PACKAGE_FAMILY_PREFIX)
+        _packaged = result == 0 and _is_snagcopy_family_name(buffer.value)
     except Exception:
         _packaged = False
     return _packaged
@@ -414,8 +426,10 @@ def _reset_packaged_cache() -> None:
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_VALUE = "SnagCopy"
 STARTUP_TASK_ID = "SnagCopyStartup"
-# Application/@Id in Packaging/AppxManifest.xml; the MSIX family name is
-# "<Name>_<publisher hash>".
+# Application/@Id in Packaging/AppxManifest.xml. The sideload package family
+# name is "SnagCopy_<publisher hash>"; Store builds use Partner Center's
+# identity name, usually "<id><publisher>.SnagCopy_<publisher hash>".
+# _is_snagcopy_family_name() accepts both forms.
 PACKAGE_FAMILY_PREFIX = "SnagCopy_"
 
 
