@@ -33,7 +33,7 @@ screenshots are never written to disk.
 
 **Three steps:** press `Win + Shift + X` → drag over the text you want → paste anywhere with `Ctrl + V`.
 
-If SnagCopy saves you time, a ⭐ on GitHub helps other Windows users find it.
+If SnagCopy saves you time, a ⭐ on GitHub helps other Windows users find it. You can also [☕ buy me a coffee](https://buymeacoffee.com/stevy_me) to support development.
 
 ---
 
