@@ -1,5 +1,10 @@
 # SnagCopy — instant screen text extraction for Windows
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Windows 10/11 x64](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?logo=windows&logoColor=white)](#requirements)
+[![Latest release](https://img.shields.io/github/v/release/killerandcreator-blip/snagcopy?label=release&color=2563EB)](https://github.com/killerandcreator-blip/snagcopy/releases/tag/v1.1.0)
+[![Local-only OCR](https://img.shields.io/badge/OCR-local--only-0F172A)](#privacy-and-license)
+
 SnagCopy lives quietly in the Windows system tray. Press **Win + Shift + X**,
 drag a rectangle over anything on your screen, and the text inside that rectangle
 is recognised locally and copied to your clipboard automatically — ready to paste
@@ -10,6 +15,51 @@ image. Everything happens on your PC: no account, no cloud, no telemetry, and
 screenshots are never written to disk.
 
 **Version 1.1.0** · Windows 10 (1809+) / Windows 11, 64-bit · MIT License
+
+## Download
+
+[**Portable ZIP — Windows x64**](https://github.com/killerandcreator-blip/snagcopy/releases/download/v1.1.0/SnagCopy-1.1.0.0-win64.zip) · [MSIX test build](https://github.com/killerandcreator-blip/snagcopy/releases/download/v1.1.0/SnagCopy_1.1.0.0_x64.msix) · [SHA-256 checksums](https://github.com/killerandcreator-blip/snagcopy/releases/download/v1.1.0/SHA256SUMS.txt) · [Release notes](https://github.com/killerandcreator-blip/snagcopy/releases/tag/v1.1.0)
+
+| Download | Size | Notes |
+| --- | --- | --- |
+| [SnagCopy-1.1.0.0-win64.zip](https://github.com/killerandcreator-blip/snagcopy/releases/download/v1.1.0/SnagCopy-1.1.0.0-win64.zip) | 19.3 MB | Portable one-folder build. Extract it and run `SnagCopy\SnagCopy.exe`; no Python or internet connection is required. Unsigned, so Windows SmartScreen may warn. |
+| [SnagCopy_1.1.0.0_x64.msix](https://github.com/killerandcreator-blip/snagcopy/releases/download/v1.1.0/SnagCopy_1.1.0.0_x64.msix) | 20.6 MB | Test-signed MSIX with the `SnagCopyStartup` startup task. Requires trusting the dev certificate or sideloading/developer mode — see [MSIX packaging notes](#packaging-msix-for-the-microsoft-store). |
+
+## Demo
+
+![Animated demo of SnagCopy: press Win + Shift + X, drag over sample text, and the text is copied to the clipboard](docs/assets/snagcopy-demo.gif)
+
+*Illustrative animation with synthetic sample text — not a capture of a real desktop. SnagCopy itself keeps everything on your PC and never writes screenshots to disk.*
+
+**Three steps:** press `Win + Shift + X` → drag over the text you want → paste anywhere with `Ctrl + V`.
+
+If SnagCopy saves you time, a ⭐ on GitHub helps other Windows users find it.
+
+---
+
+## Features
+
+- **Global hotkey** (`Win + Shift + X` by default, configurable) that works while
+  SnagCopy is in the background.
+- **Fullscreen selection overlay** across *all* monitors, with a darkened screen, a
+  live selection rectangle, size indicator, `Esc` / right-click to cancel.
+- **Local OCR** using the OCR engine built into Windows 10/11, with **Tesseract OCR**
+  as an optional fallback you can install separately.
+- **Automatic clipboard copy** of the recognised text, keeping line breaks and
+  paragraph gaps; the copy is retried if the clipboard is briefly busy.
+- **"Text copied!"** / **"No text detected"** toast notifications that never steal
+  keyboard focus; focus returns to the application you were using so you can paste
+  right away.
+- **Local capture history** — last 20 extractions, searchable, copyable, clearable,
+  and switchable off. Stored only in `%APPDATA%\SnagCopy\history.json`.
+- **Tray menu**: Extract Text, History…, Settings…, Exit.
+- **Settings**: hotkey (with a *Record…* button), OCR engine and languages, Tesseract
+  path, upscaling, dark-background inversion, notification options, capture history
+  on/off, *Start with Windows*.
+- **Reliability**: watchdog with overlay/OCR timeouts, busy-state recovery and late
+  result rejection; one automatic OCR retry at a different scale.
+- **Low overhead**: no keyboard hook, no polling, no continuous screen capture; the
+  hotkey uses `RegisterHotKey` and screenshots are taken only when you ask.
 
 ---
 
@@ -38,32 +88,6 @@ screenshots are never written to disk.
   build; **MSIX package** for the Microsoft Store with a `StartupTask` that powers
   *Start with Windows*.
 - **Measured performance and reliability tests** — see below.
-
----
-
-## Features
-
-- **Global hotkey** (`Win + Shift + X` by default, configurable) that works while
-  SnagCopy is in the background.
-- **Fullscreen selection overlay** across *all* monitors, with a darkened screen, a
-  live selection rectangle, size indicator, `Esc` / right-click to cancel.
-- **Local OCR** using the OCR engine built into Windows 10/11, with **Tesseract OCR**
-  as an optional fallback you can install separately.
-- **Automatic clipboard copy** of the recognised text, keeping line breaks and
-  paragraph gaps; the copy is retried if the clipboard is briefly busy.
-- **"Text copied!"** / **"No text detected"** toast notifications that never steal
-  keyboard focus; focus returns to the application you were using so you can paste
-  right away.
-- **Local capture history** — last 20 extractions, searchable, copyable, clearable,
-  and switchable off. Stored only in `%APPDATA%\SnagCopy\history.json`.
-- **Tray menu**: Extract Text, History…, Settings…, Exit.
-- **Settings**: hotkey (with a *Record…* button), OCR engine and languages, Tesseract
-  path, upscaling, dark-background inversion, notification options, capture history
-  on/off, *Start with Windows*.
-- **Reliability**: watchdog with overlay/OCR timeouts, busy-state recovery and late
-  result rejection; one automatic OCR retry at a different scale.
-- **Low overhead**: no keyboard hook, no polling, no continuous screen capture; the
-  hotkey uses `RegisterHotKey` and screenshots are taken only when you ask.
 
 ---
 
